@@ -5,7 +5,7 @@ import json
 @dataclass
 class TimeRange:
     """
-    A range in time, represented as the range between two time vals, each of an hour and a minute, stored internally in 12 hour format.
+    A range in time, represented as the range between two time vals, each of an hour and a minute, stored internally in 24 hour format.
     """
     start_h: int
     start_m: int
