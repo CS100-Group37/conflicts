@@ -1,13 +1,16 @@
 from enum import StrEnum
+from sys import exit
 
 from conflicts.data.dt_off import Repeat
 from conflicts.data.event import Opt
 from conflicts.data.time_range import TimeRange
 
+
 class Args:
     """
     cli args passed in
     """
+
     args: list[str]
 
     class Type(StrEnum):
@@ -69,25 +72,27 @@ class Args:
                 tp += item + " "
         self.query_range = TimeRange.from_str(tp)
 
-    def __init__(self, args, typ: Args.Type):
+    def __init__(self, args, typ: Type):
         """dont use"""
-        
+
         self.args = args
         self.typ = typ
         self.add_title = None
         self.add_range = None
         self.add_rep = None
-        self.query_range =None
-        self.query_dtoff =None
-    
+        self.query_range = None
+        self.query_dtoff = None
+
     @classmethod
     def parse(cls, args):
         """what to use"""
         typ = Args.get_type(args)
         ar = cls(args, typ)
         match ar.typ:
-            case cls.Type.QUERY: ar.get_query_args()
-            case cls.Type.ADD: ar.get_add_args()
+            case cls.Type.QUERY:
+                ar.get_query_args()
+            case cls.Type.ADD:
+                ar.get_add_args()
         return ar
 
     def to_string(self):

@@ -2,15 +2,16 @@
 functions for computing whether or whether not two events are at the same time
 """
 
-from datetime import datetime
 import typing
 
-from conflicts.data.time_range import TimeRange
 from conflicts.data.dt_off import Repeat
 from conflicts.data.event import Event
+from conflicts.data.time_range import TimeRange
 
-def _minutes(dt)->int:
+
+def _minutes(dt) -> int:
     return dt.hour * 60 + dt.minute
+
 
 def coincides(time: TimeRange, e: Event) -> bool:
     # begining hour of event one
@@ -51,4 +52,5 @@ def coincides(time: TimeRange, e: Event) -> bool:
                 and (t_date.year - e_date.year) % e.rep.num == 0
             )
 
-        case _: typing.assert_never(e.rep.typ)
+        case _:
+            typing.assert_never(e.rep.typ)
