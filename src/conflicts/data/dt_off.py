@@ -60,22 +60,6 @@ class Repeat:
     def _post_json(self):
         self.typ = Repeat.Type.from_string(self.typ)
 
-#    def as_json(self):
-#        d = self.__dict__
-#        d["typ"] =  d["typ"].to_string()
-#        return json.dumps(d)
-#
-#    @classmethod
-#    def from_json(cls, s):
-#        j = json.loads(s)
-#        if "num" not in j or "typ" not in j: 
-#            return None
-#        return Repeat(**{
-#            "num": j["num"],
-#            "typ": RepType.from_string(j["typ"])
-#        })
-        
-
     @classmethod
     def from_str(cls, s):
         p = 0
