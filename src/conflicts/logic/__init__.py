@@ -6,7 +6,7 @@ from datetime import datetime
 import typing
 
 from conflicts.data.time_range import TimeRange
-from conflicts.data.dt_off import RepType
+from conflicts.data.dt_off import Repeat
 from conflicts.data.event import Event
 
 def _minutes(dt)->int:
@@ -34,17 +34,17 @@ def coincides(time: TimeRange, e: Event) -> bool:
         return True
 
     match e.rep.typ:
-        case RepType.DAILY:
+        case Repeat.Type.DAILY:
             return days % e.rep.num == 0
 
-        case RepType.WEEKLY:
+        case Repeat.Type.WEEKLY:
             return days % (7 * e.rep.num) == 0
 
-        case RepType.MONTHLY:
+        case Repeat.Type.MONTHLY:
             months = (t_date.year - e_date.year) * 12 + (t_date.month - e_date.month)
             return t_date.day == e_date.day and months % e.rep.num == 0
 
-        case RepType.YEARLY:
+        case Repeat.Type.YEARLY:
             return (
                 t_date.month == e_date.month
                 and t_date.day == e_date.day

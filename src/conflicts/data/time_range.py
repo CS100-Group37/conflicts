@@ -5,7 +5,7 @@ from datetime import datetime , date
 from dataclasses import dataclass
 import json
 
-from conflicts.data.dt_off import RepType, Repeat
+from conflicts.data.dt_off import Repeat
 from .as_json import Json
 import re
 
@@ -90,13 +90,13 @@ class TimeRange:
         d = None
 
         match rep.typ:
-            case RepType.DAILY:
+            case Repeat.Type.DAILY:
                 d = relativedelta(days=rep.num)
-            case RepType.WEEKLY:
+            case Repeat.Type.WEEKLY:
                 d = relativedelta(weeks=rep.num)
-            case RepType.MONTHLY:
+            case Repeat.Type.MONTHLY:
                 d = relativedelta(months=rep.num)
-            case RepType.YEARLY:
+            case Repeat.Type.YEARLY:
                 d = relativedelta(years=rep.num)
             case _:
                 assert_never(rep.typ)

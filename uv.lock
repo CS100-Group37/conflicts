@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "python-dateutil", specifier = ">=4.0.0" }]
+requires-dist = [{ name = "python-dateutil", specifier = ">=2.9.0" }]
 
 [[package]]
 name = "python-dateutil"

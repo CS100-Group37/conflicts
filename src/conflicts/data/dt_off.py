@@ -4,61 +4,61 @@ import json
 
 from .as_json import Json
 
-class RepType(StrEnum):
-    DAILY = "d"
-    WEEKLY = "w"
-    MONTHLY = "m"
-    YEARLY = "y"
-
-    def to_string(self):
-        match self:
-            case RepType.DAILY: return "d"
-            case RepType.WEEKLY: return "w"
-            case RepType.MONTHLY: return "m"
-            case RepType.YEARLY: return "y"
-
-    @classmethod
-    def from_string(cls, s) -> RepType:
-        match s:
-            case "d": return cls.DAILY
-            case "w": return cls.WEEKLY
-            case "m": return cls.MONTHLY
-            case "y": return cls.YEARLY
-            case _: raise ValueError(f"invalid repetition type: {s}")
-
 @Json
 @dataclass
 class Repeat:
+    class Type(StrEnum):
+        DAILY = "d"
+        WEEKLY = "w"
+        MONTHLY = "m"
+        YEARLY = "y"
+
+        def to_string(self):
+            match self:
+                case Repeat.Type.DAILY: return "d"
+                case Repeat.Type.WEEKLY: return "w"
+                case Repeat.Type.MONTHLY: return "m"
+                case Repeat.Type.YEARLY: return "y"
+
+        @classmethod
+        def from_string(cls, s) -> Repeat.Type:
+            match s:
+                case "d": return cls.DAILY
+                case "w": return cls.WEEKLY
+                case "m": return cls.MONTHLY
+                case "y": return cls.YEARLY
+                case _: raise ValueError(f"invalid repetition type: {s}")
+
     num: int
-    typ: RepType
+    typ: Repeat.Type
     
     def to_str(self):
         if self.num==1:
             match self.typ:
-                case RepType.DAILY:
+                case Repeat.Type.DAILY:
                    return  "daily"
 
-                case RepType.WEEKLY:
+                case Repeat.Type.WEEKLY:
                    return  "weekly"
 
-                case RepType.MONTHLY:
+                case Repeat.Type.MONTHLY:
                    return  "monthly"
 
-                case RepType.YEARLY:
+                case Repeat.Type.YEARLY:
                    return  "annually"
         match self.typ:
-            case RepType.DAILY:
+            case Repeat.Type.DAILY:
                 return f"{self.num} times daily"
-            case RepType.WEEKLY:
+            case Repeat.Type.WEEKLY:
                 return f"{self.num} times weekly"
-            case RepType.MONTHLY:
+            case Repeat.Type.MONTHLY:
                 return f"{self.num} times monthly"
-            case RepType.YEARLY:
+            case Repeat.Type.YEARLY:
                 return f"{self.num} times annually"
 
 
     def _post_json(self):
-        self.typ = RepType.from_string(self.typ)
+        self.typ = Repeat.Type.from_string(self.typ)
 
 #    def as_json(self):
 #        d = self.__dict__
@@ -81,7 +81,7 @@ class Repeat:
         p = 0
         
         num = int(n) if (n := s[1:-1]) != "" else 1
-        typ = RepType.from_string(s[-1])
+        typ = Repeat.Type.from_string(s[-1])
 
         return cls(num, typ)
 
