@@ -39,6 +39,9 @@ class Args:
 
     @staticmethod
     def get_type(args):
+        if len(args)<2:
+            Args.usage(args)
+            exit(1)
         match args[1]:
             case "query":
                 return Args.Type.QUERY
