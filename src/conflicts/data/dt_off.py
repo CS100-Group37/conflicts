@@ -24,8 +24,7 @@ class RepType(StrEnum):
             case "w": return cls.WEEKLY
             case "m": return cls.MONTHLY
             case "y": return cls.YEARLY
-            #TODO: put a proper error in
-            case _: raise
+            case _: raise ValueError(f"invalid repetition type: {s}")
 
 @Json
 @dataclass
