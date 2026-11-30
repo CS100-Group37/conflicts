@@ -64,13 +64,13 @@ class Args:
         self.add_range = TimeRange.from_str(" ".join(time_parts))
 
     def get_query_args(self):
-        tp = ""
+        parts = []
         for item in self.args[2:]:
             if item.startswith("+"):
                 self.query_dtoff = Repeat.from_str(item)
             else:
-                tp += item + " "
-        self.query_range = TimeRange.from_str(tp)
+                parts.append(item)
+        self.query_range = TimeRange.from_str(" ".join(parts))
 
     def __init__(self, args, typ: Type):
         """dont use"""
