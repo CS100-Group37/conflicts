@@ -68,7 +68,7 @@
           pkgs.runCommand "build docs" { nativeBuildInputs = [ docsPython ]; } ''
             PYTHONPATH=${./src} pdoc conflicts \
               -o $out \
-              --logo "/logo.png"
+              --logo "/conflicts/docs/logo.png"
 
             cp ${assets.lib.assetsDir}/logo.png $out/logo.png
           '';
