@@ -32,34 +32,34 @@
             <h2>API Documentation</h2>
                 <ul class="memberlist">
             <li>
-                    <a class="class" href="#RepType">RepType</a>
-                            <ul class="memberlist">
-                        <li>
-                                <a class="variable" href="#RepType.DAILY">DAILY</a>
-                        </li>
-                        <li>
-                                <a class="variable" href="#RepType.WEEKLY">WEEKLY</a>
-                        </li>
-                        <li>
-                                <a class="variable" href="#RepType.MONTHLY">MONTHLY</a>
-                        </li>
-                        <li>
-                                <a class="variable" href="#RepType.YEARLY">YEARLY</a>
-                        </li>
-                        <li>
-                                <a class="function" href="#RepType.to_string">to_string</a>
-                        </li>
-                        <li>
-                                <a class="function" href="#RepType.from_string">from_string</a>
-                        </li>
-                </ul>
-
-            </li>
-            <li>
                     <a class="class" href="#Repeat">Repeat</a>
                             <ul class="memberlist">
                         <li>
                                 <a class="function" href="#Repeat.__init__">Repeat</a>
+                        </li>
+                        <li>
+                                <a class="class" href="#Repeat.Type">Repeat.Type</a>
+                                        <ul class="memberlist">
+                                    <li>
+                                            <a class="variable" href="#Repeat.Type.DAILY">DAILY</a>
+                                    </li>
+                                    <li>
+                                            <a class="variable" href="#Repeat.Type.WEEKLY">WEEKLY</a>
+                                    </li>
+                                    <li>
+                                            <a class="variable" href="#Repeat.Type.MONTHLY">MONTHLY</a>
+                                    </li>
+                                    <li>
+                                            <a class="variable" href="#Repeat.Type.YEARLY">YEARLY</a>
+                                    </li>
+                                    <li>
+                                            <a class="function" href="#Repeat.Type.to_string">to_string</a>
+                                    </li>
+                                    <li>
+                                            <a class="function" href="#Repeat.Type.from_string">from_string</a>
+                                    </li>
+                            </ul>
+
                         </li>
                         <li>
                                 <a class="variable" href="#Repeat.num">num</a>
@@ -112,61 +112,61 @@
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
 </span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.as_json</span><span class="w"> </span><span class="kn">import</span> <span class="n">Json</span>
 </span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">RepType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>    <span class="n">DAILY</span> <span class="o">=</span> <span class="s2">"d"</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>    <span class="n">WEEKLY</span> <span class="o">=</span> <span class="s2">"w"</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>    <span class="n">MONTHLY</span> <span class="o">=</span> <span class="s2">"m"</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="n">YEARLY</span> <span class="o">=</span> <span class="s2">"y"</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="nd">@classmethod</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepType</span><span class="p">:</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>        <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>            <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>            <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>            <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>            <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
-</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="nd">@Json</span>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a><span class="nd">@dataclass</span>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Repeat</span><span class="p">:</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="nd">@Json</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="nd">@dataclass</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Repeat</span><span class="p">:</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Type</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>        <span class="n">DAILY</span> <span class="o">=</span> <span class="s2">"d"</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>        <span class="n">WEEKLY</span> <span class="o">=</span> <span class="s2">"w"</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>        <span class="n">MONTHLY</span> <span class="o">=</span> <span class="s2">"m"</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>        <span class="n">YEARLY</span> <span class="o">=</span> <span class="s2">"y"</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>        <span class="nd">@classmethod</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="p">:</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>            <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>                <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>                <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>                <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>
 </span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>    <span class="n">num</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>    <span class="n">typ</span><span class="p">:</span> <span class="n">RepType</span>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>    <span class="n">typ</span><span class="p">:</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span>
 </span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>    
 </span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
 </span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>                   <span class="k">return</span>  <span class="s2">"daily"</span>
 </span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>                   <span class="k">return</span>  <span class="s2">"weekly"</span>
 </span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>
-</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>                   <span class="k">return</span>  <span class="s2">"monthly"</span>
 </span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a>
-</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>                   <span class="k">return</span>  <span class="s2">"annually"</span>
 </span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times daily"</span>
-</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times weekly"</span>
-</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times monthly"</span>
-</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times annually"</span>
 </span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>
 </span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>
 </span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_post_json</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">typ</span> <span class="o">=</span> <span class="n">RepType</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">)</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">typ</span> <span class="o">=</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">)</span>
 </span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>
 </span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a><span class="c1">#    def as_json(self):</span>
 </span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a><span class="c1">#        d = self.__dict__</span>
@@ -189,148 +189,13 @@
 </span><span id="L-81"><a href="#L-81"><span class="linenos">81</span></a>        <span class="n">p</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="L-82"><a href="#L-82"><span class="linenos">82</span></a>        
 </span><span id="L-83"><a href="#L-83"><span class="linenos">83</span></a>        <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">:=</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">!=</span> <span class="s2">""</span> <span class="k">else</span> <span class="mi">1</span>
-</span><span id="L-84"><a href="#L-84"><span class="linenos">84</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">RepType</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="L-84"><a href="#L-84"><span class="linenos">84</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 </span><span id="L-85"><a href="#L-85"><span class="linenos">85</span></a>
 </span><span id="L-86"><a href="#L-86"><span class="linenos">86</span></a>        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">typ</span><span class="p">)</span>
 </span></pre></div>
 
 
             </section>
-                <section id="RepType">
-                            <input id="RepType-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
-<div class="attr class">
-            
-    <span class="def">class</span>
-    <span class="name">RepType</span><wbr>(<span class="base">enum.StrEnum</span>):
-
-                <label class="view-source-button" for="RepType-view-source"><span>View Source</span></label>
-
-    </div>
-    <a class="headerlink" href="#RepType"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="RepType-8"><a href="#RepType-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">RepType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span id="RepType-9"><a href="#RepType-9"><span class="linenos"> 9</span></a>    <span class="n">DAILY</span> <span class="o">=</span> <span class="s2">"d"</span>
-</span><span id="RepType-10"><a href="#RepType-10"><span class="linenos">10</span></a>    <span class="n">WEEKLY</span> <span class="o">=</span> <span class="s2">"w"</span>
-</span><span id="RepType-11"><a href="#RepType-11"><span class="linenos">11</span></a>    <span class="n">MONTHLY</span> <span class="o">=</span> <span class="s2">"m"</span>
-</span><span id="RepType-12"><a href="#RepType-12"><span class="linenos">12</span></a>    <span class="n">YEARLY</span> <span class="o">=</span> <span class="s2">"y"</span>
-</span><span id="RepType-13"><a href="#RepType-13"><span class="linenos">13</span></a>
-</span><span id="RepType-14"><a href="#RepType-14"><span class="linenos">14</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="RepType-15"><a href="#RepType-15"><span class="linenos">15</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
-</span><span id="RepType-16"><a href="#RepType-16"><span class="linenos">16</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
-</span><span id="RepType-17"><a href="#RepType-17"><span class="linenos">17</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
-</span><span id="RepType-18"><a href="#RepType-18"><span class="linenos">18</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
-</span><span id="RepType-19"><a href="#RepType-19"><span class="linenos">19</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
-</span><span id="RepType-20"><a href="#RepType-20"><span class="linenos">20</span></a>
-</span><span id="RepType-21"><a href="#RepType-21"><span class="linenos">21</span></a>    <span class="nd">@classmethod</span>
-</span><span id="RepType-22"><a href="#RepType-22"><span class="linenos">22</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepType</span><span class="p">:</span>
-</span><span id="RepType-23"><a href="#RepType-23"><span class="linenos">23</span></a>        <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
-</span><span id="RepType-24"><a href="#RepType-24"><span class="linenos">24</span></a>            <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
-</span><span id="RepType-25"><a href="#RepType-25"><span class="linenos">25</span></a>            <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
-</span><span id="RepType-26"><a href="#RepType-26"><span class="linenos">26</span></a>            <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
-</span><span id="RepType-27"><a href="#RepType-27"><span class="linenos">27</span></a>            <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
-</span><span id="RepType-28"><a href="#RepType-28"><span class="linenos">28</span></a>            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></pre></div>
-
-
-    
-
-                            <div id="RepType.DAILY" class="classattr">
-                                <div class="attr variable">
-            <span class="name">DAILY</span>        =
-<span class="default_value">&lt;<a href="#RepType.DAILY">RepType.DAILY</a>: &#39;d&#39;&gt;</span>
-
-        
-    </div>
-    <a class="headerlink" href="#RepType.DAILY"></a>
-    
-    
-
-                            </div>
-                            <div id="RepType.WEEKLY" class="classattr">
-                                <div class="attr variable">
-            <span class="name">WEEKLY</span>        =
-<span class="default_value">&lt;<a href="#RepType.WEEKLY">RepType.WEEKLY</a>: &#39;w&#39;&gt;</span>
-
-        
-    </div>
-    <a class="headerlink" href="#RepType.WEEKLY"></a>
-    
-    
-
-                            </div>
-                            <div id="RepType.MONTHLY" class="classattr">
-                                <div class="attr variable">
-            <span class="name">MONTHLY</span>        =
-<span class="default_value">&lt;<a href="#RepType.MONTHLY">RepType.MONTHLY</a>: &#39;m&#39;&gt;</span>
-
-        
-    </div>
-    <a class="headerlink" href="#RepType.MONTHLY"></a>
-    
-    
-
-                            </div>
-                            <div id="RepType.YEARLY" class="classattr">
-                                <div class="attr variable">
-            <span class="name">YEARLY</span>        =
-<span class="default_value">&lt;<a href="#RepType.YEARLY">RepType.YEARLY</a>: &#39;y&#39;&gt;</span>
-
-        
-    </div>
-    <a class="headerlink" href="#RepType.YEARLY"></a>
-    
-    
-
-                            </div>
-                            <div id="RepType.to_string" class="classattr">
-                                        <input id="RepType.to_string-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
-<div class="attr function">
-            
-        <span class="def">def</span>
-        <span class="name">to_string</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">):</span></span>
-
-                <label class="view-source-button" for="RepType.to_string-view-source"><span>View Source</span></label>
-
-    </div>
-    <a class="headerlink" href="#RepType.to_string"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="RepType.to_string-14"><a href="#RepType.to_string-14"><span class="linenos">14</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="RepType.to_string-15"><a href="#RepType.to_string-15"><span class="linenos">15</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
-</span><span id="RepType.to_string-16"><a href="#RepType.to_string-16"><span class="linenos">16</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
-</span><span id="RepType.to_string-17"><a href="#RepType.to_string-17"><span class="linenos">17</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
-</span><span id="RepType.to_string-18"><a href="#RepType.to_string-18"><span class="linenos">18</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
-</span><span id="RepType.to_string-19"><a href="#RepType.to_string-19"><span class="linenos">19</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
-</span></pre></div>
-
-
-    
-
-                            </div>
-                            <div id="RepType.from_string" class="classattr">
-                                        <input id="RepType.from_string-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
-<div class="attr function">
-                    <div class="decorator decorator-classmethod">@classmethod</div>
-
-        <span class="def">def</span>
-        <span class="name">from_string</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">cls</span>, </span><span class="param"><span class="n">s</span></span><span class="return-annotation">) -> <span class="n"><a href="#RepType">RepType</a></span>:</span></span>
-
-                <label class="view-source-button" for="RepType.from_string-view-source"><span>View Source</span></label>
-
-    </div>
-    <a class="headerlink" href="#RepType.from_string"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="RepType.from_string-21"><a href="#RepType.from_string-21"><span class="linenos">21</span></a>    <span class="nd">@classmethod</span>
-</span><span id="RepType.from_string-22"><a href="#RepType.from_string-22"><span class="linenos">22</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RepType</span><span class="p">:</span>
-</span><span id="RepType.from_string-23"><a href="#RepType.from_string-23"><span class="linenos">23</span></a>        <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
-</span><span id="RepType.from_string-24"><a href="#RepType.from_string-24"><span class="linenos">24</span></a>            <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
-</span><span id="RepType.from_string-25"><a href="#RepType.from_string-25"><span class="linenos">25</span></a>            <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
-</span><span id="RepType.from_string-26"><a href="#RepType.from_string-26"><span class="linenos">26</span></a>            <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
-</span><span id="RepType.from_string-27"><a href="#RepType.from_string-27"><span class="linenos">27</span></a>            <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
-</span><span id="RepType.from_string-28"><a href="#RepType.from_string-28"><span class="linenos">28</span></a>            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span></pre></div>
-
-
-    
-
-                            </div>
-                </section>
                 <section id="Repeat">
                             <input id="Repeat-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 <div class="attr class">
@@ -344,39 +209,61 @@
 
     </div>
     <a class="headerlink" href="#Repeat"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat-30"><a href="#Repeat-30"><span class="linenos">30</span></a><span class="nd">@Json</span>
-</span><span id="Repeat-31"><a href="#Repeat-31"><span class="linenos">31</span></a><span class="nd">@dataclass</span>
-</span><span id="Repeat-32"><a href="#Repeat-32"><span class="linenos">32</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Repeat</span><span class="p">:</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat-8"><a href="#Repeat-8"><span class="linenos"> 8</span></a><span class="nd">@Json</span>
+</span><span id="Repeat-9"><a href="#Repeat-9"><span class="linenos"> 9</span></a><span class="nd">@dataclass</span>
+</span><span id="Repeat-10"><a href="#Repeat-10"><span class="linenos">10</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Repeat</span><span class="p">:</span>
+</span><span id="Repeat-11"><a href="#Repeat-11"><span class="linenos">11</span></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Type</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+</span><span id="Repeat-12"><a href="#Repeat-12"><span class="linenos">12</span></a>        <span class="n">DAILY</span> <span class="o">=</span> <span class="s2">"d"</span>
+</span><span id="Repeat-13"><a href="#Repeat-13"><span class="linenos">13</span></a>        <span class="n">WEEKLY</span> <span class="o">=</span> <span class="s2">"w"</span>
+</span><span id="Repeat-14"><a href="#Repeat-14"><span class="linenos">14</span></a>        <span class="n">MONTHLY</span> <span class="o">=</span> <span class="s2">"m"</span>
+</span><span id="Repeat-15"><a href="#Repeat-15"><span class="linenos">15</span></a>        <span class="n">YEARLY</span> <span class="o">=</span> <span class="s2">"y"</span>
+</span><span id="Repeat-16"><a href="#Repeat-16"><span class="linenos">16</span></a>
+</span><span id="Repeat-17"><a href="#Repeat-17"><span class="linenos">17</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="Repeat-18"><a href="#Repeat-18"><span class="linenos">18</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="Repeat-19"><a href="#Repeat-19"><span class="linenos">19</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
+</span><span id="Repeat-20"><a href="#Repeat-20"><span class="linenos">20</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
+</span><span id="Repeat-21"><a href="#Repeat-21"><span class="linenos">21</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
+</span><span id="Repeat-22"><a href="#Repeat-22"><span class="linenos">22</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
+</span><span id="Repeat-23"><a href="#Repeat-23"><span class="linenos">23</span></a>
+</span><span id="Repeat-24"><a href="#Repeat-24"><span class="linenos">24</span></a>        <span class="nd">@classmethod</span>
+</span><span id="Repeat-25"><a href="#Repeat-25"><span class="linenos">25</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="p">:</span>
+</span><span id="Repeat-26"><a href="#Repeat-26"><span class="linenos">26</span></a>            <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
+</span><span id="Repeat-27"><a href="#Repeat-27"><span class="linenos">27</span></a>                <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
+</span><span id="Repeat-28"><a href="#Repeat-28"><span class="linenos">28</span></a>                <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
+</span><span id="Repeat-29"><a href="#Repeat-29"><span class="linenos">29</span></a>                <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
+</span><span id="Repeat-30"><a href="#Repeat-30"><span class="linenos">30</span></a>                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
+</span><span id="Repeat-31"><a href="#Repeat-31"><span class="linenos">31</span></a>                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="Repeat-32"><a href="#Repeat-32"><span class="linenos">32</span></a>
 </span><span id="Repeat-33"><a href="#Repeat-33"><span class="linenos">33</span></a>    <span class="n">num</span><span class="p">:</span> <span class="nb">int</span>
-</span><span id="Repeat-34"><a href="#Repeat-34"><span class="linenos">34</span></a>    <span class="n">typ</span><span class="p">:</span> <span class="n">RepType</span>
+</span><span id="Repeat-34"><a href="#Repeat-34"><span class="linenos">34</span></a>    <span class="n">typ</span><span class="p">:</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span>
 </span><span id="Repeat-35"><a href="#Repeat-35"><span class="linenos">35</span></a>    
 </span><span id="Repeat-36"><a href="#Repeat-36"><span class="linenos">36</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="Repeat-37"><a href="#Repeat-37"><span class="linenos">37</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
 </span><span id="Repeat-38"><a href="#Repeat-38"><span class="linenos">38</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="Repeat-39"><a href="#Repeat-39"><span class="linenos">39</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="Repeat-39"><a href="#Repeat-39"><span class="linenos">39</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="Repeat-40"><a href="#Repeat-40"><span class="linenos">40</span></a>                   <span class="k">return</span>  <span class="s2">"daily"</span>
 </span><span id="Repeat-41"><a href="#Repeat-41"><span class="linenos">41</span></a>
-</span><span id="Repeat-42"><a href="#Repeat-42"><span class="linenos">42</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="Repeat-42"><a href="#Repeat-42"><span class="linenos">42</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="Repeat-43"><a href="#Repeat-43"><span class="linenos">43</span></a>                   <span class="k">return</span>  <span class="s2">"weekly"</span>
 </span><span id="Repeat-44"><a href="#Repeat-44"><span class="linenos">44</span></a>
-</span><span id="Repeat-45"><a href="#Repeat-45"><span class="linenos">45</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="Repeat-45"><a href="#Repeat-45"><span class="linenos">45</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="Repeat-46"><a href="#Repeat-46"><span class="linenos">46</span></a>                   <span class="k">return</span>  <span class="s2">"monthly"</span>
 </span><span id="Repeat-47"><a href="#Repeat-47"><span class="linenos">47</span></a>
-</span><span id="Repeat-48"><a href="#Repeat-48"><span class="linenos">48</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="Repeat-48"><a href="#Repeat-48"><span class="linenos">48</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="Repeat-49"><a href="#Repeat-49"><span class="linenos">49</span></a>                   <span class="k">return</span>  <span class="s2">"annually"</span>
 </span><span id="Repeat-50"><a href="#Repeat-50"><span class="linenos">50</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="Repeat-51"><a href="#Repeat-51"><span class="linenos">51</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="Repeat-51"><a href="#Repeat-51"><span class="linenos">51</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="Repeat-52"><a href="#Repeat-52"><span class="linenos">52</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times daily"</span>
-</span><span id="Repeat-53"><a href="#Repeat-53"><span class="linenos">53</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="Repeat-53"><a href="#Repeat-53"><span class="linenos">53</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="Repeat-54"><a href="#Repeat-54"><span class="linenos">54</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times weekly"</span>
-</span><span id="Repeat-55"><a href="#Repeat-55"><span class="linenos">55</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="Repeat-55"><a href="#Repeat-55"><span class="linenos">55</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="Repeat-56"><a href="#Repeat-56"><span class="linenos">56</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times monthly"</span>
-</span><span id="Repeat-57"><a href="#Repeat-57"><span class="linenos">57</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="Repeat-57"><a href="#Repeat-57"><span class="linenos">57</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="Repeat-58"><a href="#Repeat-58"><span class="linenos">58</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times annually"</span>
 </span><span id="Repeat-59"><a href="#Repeat-59"><span class="linenos">59</span></a>
 </span><span id="Repeat-60"><a href="#Repeat-60"><span class="linenos">60</span></a>
 </span><span id="Repeat-61"><a href="#Repeat-61"><span class="linenos">61</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_post_json</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="Repeat-62"><a href="#Repeat-62"><span class="linenos">62</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">typ</span> <span class="o">=</span> <span class="n">RepType</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">)</span>
+</span><span id="Repeat-62"><a href="#Repeat-62"><span class="linenos">62</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">typ</span> <span class="o">=</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">)</span>
 </span><span id="Repeat-63"><a href="#Repeat-63"><span class="linenos">63</span></a>
 </span><span id="Repeat-64"><a href="#Repeat-64"><span class="linenos">64</span></a><span class="c1">#    def as_json(self):</span>
 </span><span id="Repeat-65"><a href="#Repeat-65"><span class="linenos">65</span></a><span class="c1">#        d = self.__dict__</span>
@@ -399,18 +286,20 @@
 </span><span id="Repeat-82"><a href="#Repeat-82"><span class="linenos">82</span></a>        <span class="n">p</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="Repeat-83"><a href="#Repeat-83"><span class="linenos">83</span></a>        
 </span><span id="Repeat-84"><a href="#Repeat-84"><span class="linenos">84</span></a>        <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">:=</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">!=</span> <span class="s2">""</span> <span class="k">else</span> <span class="mi">1</span>
-</span><span id="Repeat-85"><a href="#Repeat-85"><span class="linenos">85</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">RepType</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="Repeat-85"><a href="#Repeat-85"><span class="linenos">85</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 </span><span id="Repeat-86"><a href="#Repeat-86"><span class="linenos">86</span></a>
 </span><span id="Repeat-87"><a href="#Repeat-87"><span class="linenos">87</span></a>        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">typ</span><span class="p">)</span>
 </span></pre></div>
 
 
-    
+            <div class="docstring"><p>Repeat(num: int, typ: <a href="#Repeat.Type">Repeat.Type</a>)</p>
+</div>
+
 
                             <div id="Repeat.__init__" class="classattr">
                                 <div class="attr function">
             
-        <span class="name">Repeat</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">num</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">typ</span><span class="p">:</span> <span class="n"><a href="#RepType">RepType</a></span></span>)</span>
+        <span class="name">Repeat</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">num</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">typ</span><span class="p">:</span> <span class="n"><a href="#Repeat.Type">Repeat.Type</a></span></span>)</span>
 
         
     </div>
@@ -432,7 +321,7 @@
                             </div>
                             <div id="Repeat.typ" class="classattr">
                                 <div class="attr variable">
-            <span class="name">typ</span><span class="annotation">: <a href="#RepType">RepType</a></span>
+            <span class="name">typ</span><span class="annotation">: <a href="#Repeat.Type">Repeat.Type</a></span>
 
         
     </div>
@@ -455,25 +344,25 @@
             <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat.to_str-36"><a href="#Repeat.to_str-36"><span class="linenos">36</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="Repeat.to_str-37"><a href="#Repeat.to_str-37"><span class="linenos">37</span></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
 </span><span id="Repeat.to_str-38"><a href="#Repeat.to_str-38"><span class="linenos">38</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="Repeat.to_str-39"><a href="#Repeat.to_str-39"><span class="linenos">39</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-39"><a href="#Repeat.to_str-39"><span class="linenos">39</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-40"><a href="#Repeat.to_str-40"><span class="linenos">40</span></a>                   <span class="k">return</span>  <span class="s2">"daily"</span>
 </span><span id="Repeat.to_str-41"><a href="#Repeat.to_str-41"><span class="linenos">41</span></a>
-</span><span id="Repeat.to_str-42"><a href="#Repeat.to_str-42"><span class="linenos">42</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-42"><a href="#Repeat.to_str-42"><span class="linenos">42</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-43"><a href="#Repeat.to_str-43"><span class="linenos">43</span></a>                   <span class="k">return</span>  <span class="s2">"weekly"</span>
 </span><span id="Repeat.to_str-44"><a href="#Repeat.to_str-44"><span class="linenos">44</span></a>
-</span><span id="Repeat.to_str-45"><a href="#Repeat.to_str-45"><span class="linenos">45</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-45"><a href="#Repeat.to_str-45"><span class="linenos">45</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-46"><a href="#Repeat.to_str-46"><span class="linenos">46</span></a>                   <span class="k">return</span>  <span class="s2">"monthly"</span>
 </span><span id="Repeat.to_str-47"><a href="#Repeat.to_str-47"><span class="linenos">47</span></a>
-</span><span id="Repeat.to_str-48"><a href="#Repeat.to_str-48"><span class="linenos">48</span></a>                <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-48"><a href="#Repeat.to_str-48"><span class="linenos">48</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-49"><a href="#Repeat.to_str-49"><span class="linenos">49</span></a>                   <span class="k">return</span>  <span class="s2">"annually"</span>
 </span><span id="Repeat.to_str-50"><a href="#Repeat.to_str-50"><span class="linenos">50</span></a>        <span class="k">match</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">:</span>
-</span><span id="Repeat.to_str-51"><a href="#Repeat.to_str-51"><span class="linenos">51</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-51"><a href="#Repeat.to_str-51"><span class="linenos">51</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-52"><a href="#Repeat.to_str-52"><span class="linenos">52</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times daily"</span>
-</span><span id="Repeat.to_str-53"><a href="#Repeat.to_str-53"><span class="linenos">53</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-53"><a href="#Repeat.to_str-53"><span class="linenos">53</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-54"><a href="#Repeat.to_str-54"><span class="linenos">54</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times weekly"</span>
-</span><span id="Repeat.to_str-55"><a href="#Repeat.to_str-55"><span class="linenos">55</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-55"><a href="#Repeat.to_str-55"><span class="linenos">55</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-56"><a href="#Repeat.to_str-56"><span class="linenos">56</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times monthly"</span>
-</span><span id="Repeat.to_str-57"><a href="#Repeat.to_str-57"><span class="linenos">57</span></a>            <span class="k">case</span> <span class="n">RepType</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
+</span><span id="Repeat.to_str-57"><a href="#Repeat.to_str-57"><span class="linenos">57</span></a>            <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span>
 </span><span id="Repeat.to_str-58"><a href="#Repeat.to_str-58"><span class="linenos">58</span></a>                <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">num</span><span class="si">}</span><span class="s2"> times annually"</span>
 </span></pre></div>
 
@@ -498,7 +387,7 @@
 </span><span id="Repeat.from_str-82"><a href="#Repeat.from_str-82"><span class="linenos">82</span></a>        <span class="n">p</span> <span class="o">=</span> <span class="mi">0</span>
 </span><span id="Repeat.from_str-83"><a href="#Repeat.from_str-83"><span class="linenos">83</span></a>        
 </span><span id="Repeat.from_str-84"><a href="#Repeat.from_str-84"><span class="linenos">84</span></a>        <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">:=</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">!=</span> <span class="s2">""</span> <span class="k">else</span> <span class="mi">1</span>
-</span><span id="Repeat.from_str-85"><a href="#Repeat.from_str-85"><span class="linenos">85</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">RepType</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="Repeat.from_str-85"><a href="#Repeat.from_str-85"><span class="linenos">85</span></a>        <span class="n">typ</span> <span class="o">=</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 </span><span id="Repeat.from_str-86"><a href="#Repeat.from_str-86"><span class="linenos">86</span></a>
 </span><span id="Repeat.from_str-87"><a href="#Repeat.from_str-87"><span class="linenos">87</span></a>        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">typ</span><span class="p">)</span>
 </span></pre></div>
@@ -576,6 +465,141 @@
             <div class="docstring"><p>The type of the None singleton.</p>
 </div>
 
+
+                            </div>
+                </section>
+                <section id="Repeat.Type">
+                            <input id="Repeat.Type-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">Repeat.Type</span><wbr>(<span class="base">enum.StrEnum</span>):
+
+                <label class="view-source-button" for="Repeat.Type-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Repeat.Type"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat.Type-11"><a href="#Repeat.Type-11"><span class="linenos">11</span></a>    <span class="k">class</span><span class="w"> </span><span class="nc">Type</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+</span><span id="Repeat.Type-12"><a href="#Repeat.Type-12"><span class="linenos">12</span></a>        <span class="n">DAILY</span> <span class="o">=</span> <span class="s2">"d"</span>
+</span><span id="Repeat.Type-13"><a href="#Repeat.Type-13"><span class="linenos">13</span></a>        <span class="n">WEEKLY</span> <span class="o">=</span> <span class="s2">"w"</span>
+</span><span id="Repeat.Type-14"><a href="#Repeat.Type-14"><span class="linenos">14</span></a>        <span class="n">MONTHLY</span> <span class="o">=</span> <span class="s2">"m"</span>
+</span><span id="Repeat.Type-15"><a href="#Repeat.Type-15"><span class="linenos">15</span></a>        <span class="n">YEARLY</span> <span class="o">=</span> <span class="s2">"y"</span>
+</span><span id="Repeat.Type-16"><a href="#Repeat.Type-16"><span class="linenos">16</span></a>
+</span><span id="Repeat.Type-17"><a href="#Repeat.Type-17"><span class="linenos">17</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="Repeat.Type-18"><a href="#Repeat.Type-18"><span class="linenos">18</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="Repeat.Type-19"><a href="#Repeat.Type-19"><span class="linenos">19</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
+</span><span id="Repeat.Type-20"><a href="#Repeat.Type-20"><span class="linenos">20</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
+</span><span id="Repeat.Type-21"><a href="#Repeat.Type-21"><span class="linenos">21</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
+</span><span id="Repeat.Type-22"><a href="#Repeat.Type-22"><span class="linenos">22</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
+</span><span id="Repeat.Type-23"><a href="#Repeat.Type-23"><span class="linenos">23</span></a>
+</span><span id="Repeat.Type-24"><a href="#Repeat.Type-24"><span class="linenos">24</span></a>        <span class="nd">@classmethod</span>
+</span><span id="Repeat.Type-25"><a href="#Repeat.Type-25"><span class="linenos">25</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="p">:</span>
+</span><span id="Repeat.Type-26"><a href="#Repeat.Type-26"><span class="linenos">26</span></a>            <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
+</span><span id="Repeat.Type-27"><a href="#Repeat.Type-27"><span class="linenos">27</span></a>                <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
+</span><span id="Repeat.Type-28"><a href="#Repeat.Type-28"><span class="linenos">28</span></a>                <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
+</span><span id="Repeat.Type-29"><a href="#Repeat.Type-29"><span class="linenos">29</span></a>                <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
+</span><span id="Repeat.Type-30"><a href="#Repeat.Type-30"><span class="linenos">30</span></a>                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
+</span><span id="Repeat.Type-31"><a href="#Repeat.Type-31"><span class="linenos">31</span></a>                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            <div id="Repeat.Type.DAILY" class="classattr">
+                                <div class="attr variable">
+            <span class="name">DAILY</span>        =
+<span class="default_value">&lt;Type.DAILY: &#39;d&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Repeat.Type.DAILY"></a>
+    
+    
+
+                            </div>
+                            <div id="Repeat.Type.WEEKLY" class="classattr">
+                                <div class="attr variable">
+            <span class="name">WEEKLY</span>        =
+<span class="default_value">&lt;Type.WEEKLY: &#39;w&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Repeat.Type.WEEKLY"></a>
+    
+    
+
+                            </div>
+                            <div id="Repeat.Type.MONTHLY" class="classattr">
+                                <div class="attr variable">
+            <span class="name">MONTHLY</span>        =
+<span class="default_value">&lt;Type.MONTHLY: &#39;m&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Repeat.Type.MONTHLY"></a>
+    
+    
+
+                            </div>
+                            <div id="Repeat.Type.YEARLY" class="classattr">
+                                <div class="attr variable">
+            <span class="name">YEARLY</span>        =
+<span class="default_value">&lt;Type.YEARLY: &#39;y&#39;&gt;</span>
+
+        
+    </div>
+    <a class="headerlink" href="#Repeat.Type.YEARLY"></a>
+    
+    
+
+                            </div>
+                            <div id="Repeat.Type.to_string" class="classattr">
+                                        <input id="Repeat.Type.to_string-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">to_string</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="Repeat.Type.to_string-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Repeat.Type.to_string"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat.Type.to_string-17"><a href="#Repeat.Type.to_string-17"><span class="linenos">17</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">to_string</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="Repeat.Type.to_string-18"><a href="#Repeat.Type.to_string-18"><span class="linenos">18</span></a>            <span class="k">match</span> <span class="bp">self</span><span class="p">:</span>
+</span><span id="Repeat.Type.to_string-19"><a href="#Repeat.Type.to_string-19"><span class="linenos">19</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">DAILY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"d"</span>
+</span><span id="Repeat.Type.to_string-20"><a href="#Repeat.Type.to_string-20"><span class="linenos">20</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">WEEKLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"w"</span>
+</span><span id="Repeat.Type.to_string-21"><a href="#Repeat.Type.to_string-21"><span class="linenos">21</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">MONTHLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"m"</span>
+</span><span id="Repeat.Type.to_string-22"><a href="#Repeat.Type.to_string-22"><span class="linenos">22</span></a>                <span class="k">case</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="o">.</span><span class="n">YEARLY</span><span class="p">:</span> <span class="k">return</span> <span class="s2">"y"</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="Repeat.Type.from_string" class="classattr">
+                                        <input id="Repeat.Type.from_string-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-classmethod">@classmethod</div>
+
+        <span class="def">def</span>
+        <span class="name">from_string</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">cls</span>, </span><span class="param"><span class="n">s</span></span><span class="return-annotation">) -> <span class="n"><a href="#Repeat.Type">Repeat.Type</a></span>:</span></span>
+
+                <label class="view-source-button" for="Repeat.Type.from_string-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Repeat.Type.from_string"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Repeat.Type.from_string-24"><a href="#Repeat.Type.from_string-24"><span class="linenos">24</span></a>        <span class="nd">@classmethod</span>
+</span><span id="Repeat.Type.from_string-25"><a href="#Repeat.Type.from_string-25"><span class="linenos">25</span></a>        <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Repeat</span><span class="o">.</span><span class="n">Type</span><span class="p">:</span>
+</span><span id="Repeat.Type.from_string-26"><a href="#Repeat.Type.from_string-26"><span class="linenos">26</span></a>            <span class="k">match</span> <span class="n">s</span><span class="p">:</span>
+</span><span id="Repeat.Type.from_string-27"><a href="#Repeat.Type.from_string-27"><span class="linenos">27</span></a>                <span class="k">case</span> <span class="s2">"d"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DAILY</span>
+</span><span id="Repeat.Type.from_string-28"><a href="#Repeat.Type.from_string-28"><span class="linenos">28</span></a>                <span class="k">case</span> <span class="s2">"w"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEEKLY</span>
+</span><span id="Repeat.Type.from_string-29"><a href="#Repeat.Type.from_string-29"><span class="linenos">29</span></a>                <span class="k">case</span> <span class="s2">"m"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MONTHLY</span>
+</span><span id="Repeat.Type.from_string-30"><a href="#Repeat.Type.from_string-30"><span class="linenos">30</span></a>                <span class="k">case</span> <span class="s2">"y"</span><span class="p">:</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">YEARLY</span>
+</span><span id="Repeat.Type.from_string-31"><a href="#Repeat.Type.from_string-31"><span class="linenos">31</span></a>                <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid repetition type: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
 
                             </div>
                 </section>
